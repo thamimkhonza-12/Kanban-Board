@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Kanban Board</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Workspace</p>
+          <h1>Kanban Board</h1>
+        </div>
+        <div class="actions">
+          <button class="ghost-button" id="resetBoard" type="button" title="Reset board">
+            Reset
+          </button>
+          <button class="primary-button" id="addColumn" type="button">
+            + Column
+          </button>
+        </div>
+      </header>
+
+      <section class="board-wrap" aria-label="Kanban board">
+        <div class="board" id="board"></div>
+      </section>
+    </main>
+
+    <div class="drag-layer" id="dragLayer" aria-hidden="true"></div>
+
+    <template id="columnTemplate">
+      <article class="column" data-column-id="">
+        <header class="column-header">
+          <input class="column-title" aria-label="Column title" maxlength="40">
+          <span class="count" aria-label="Card count"></span>
+          <button class="icon-button delete-column" type="button" title="Delete column">x</button>
+        </header>
+        <div class="drop-zone" data-drop-zone=""></div>
+        <button class="add-card" type="button">+ Add card</button>
+      </article>
+    </template>
+
+    <template id="cardTemplate">
+      <article class="card" data-card-id="" tabindex="0">
+        <textarea class="card-text" aria-label="Card text" rows="2" maxlength="180"></textarea>
+        <button class="icon-button delete-card" type="button" title="Delete card">x</button>
+      </article>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
